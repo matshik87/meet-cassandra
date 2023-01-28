@@ -1,0 +1,10 @@
+# Gradle-related ignore rules
+.gradle
+gradle/wrapper/gradle-wrapper.jar
+
+# Ignore Gradle build output directory
+**/target
+
+# Idea rules
+**/.idea
+**/*.iml

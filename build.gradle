@@ -1,0 +1,82 @@
+group = baseGroupName
+
+buildscript {
+    ext {
+        springBootVersion = springDependencies
+    }
+    repositories {
+        mavenLocal()
+        mavenCentral()
+        maven {
+            url "https://plugins.gradle.org/m2/"
+        }
+    }
+    dependencies {
+        classpath("org.springframework.boot:spring-boot-gradle-plugin:${springBootVersion}")
+    }
+}
+
+allprojects {
+    apply plugin: 'java'
+    version = revision
+}
+allprojects {
+    apply plugin: 'io.spring.dependency-management'
+    apply plugin: 'idea'
+    repositories {
+        mavenLocal()
+        mavenCentral()
+    }
+
+    sourceCompatibility = JavaVersion.VERSION_14
+    targetCompatibility = JavaVersion.VERSION_14
+
+    sourceSets {
+        main {
+            resources {
+                srcDirs = ['src/main/resources']
+            }
+            java {
+                srcDirs = ['src/main/java']
+            }
+        }
+        test {
+            resources {
+                srcDirs = ['src/test/resources']
+            }
+            java {
+                srcDirs = ['src/test/java']
+            }
+        }
+    }
+
+    version = revision
+    javadoc {
+        options.encoding = encoding
+    }
+
+    buildDir = "target/"
+
+    dependencyManagement {
+        imports {
+            mavenBom "org.springframework.boot:spring-boot-dependencies:${springBootVersion}"
+        }
+    }
+
+    dependencies {
+        implementation 'org.springframework.boot:spring-boot-starter-web'
+        implementation 'org.springframework.boot:spring-boot-starter-validation'
+        implementation group: 'com.fasterxml.jackson.core', name: 'jackson-databind'
+        implementation group: 'org.apache.commons', name: 'commons-lang3', version: commonLangVersion
+        compileOnly group: 'org.projectlombok', name: 'lombok'
+        annotationProcessor group: 'org.projectlombok', name: 'lombok'
+        testImplementation group: 'org.mockito.kotlin', name: 'mockito-kotlin', version: mockitoVersion
+        testImplementation('org.springframework.boot:spring-boot-starter-test') {
+            exclude group: 'org.junit.vintage', module: 'junit-vintage-engine'
+        }
+    }
+
+    test {
+        useJUnitPlatform()
+    }
+}
